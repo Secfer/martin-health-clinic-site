@@ -84,7 +84,7 @@
             <h2>Solicite su cita a domicilio</h2>
             <p>Rellene el siguiente formulario. Le llamaremos para confirmar los detalles de su visita.</p>
 
-            <form name="modal-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <form name="modal-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
                 <input type="hidden" name="form-name" value="modal-request">
                 <div style="position: absolute; left: -9999px;" aria-hidden="true">
                     <label>No llene esto si es humano: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
@@ -115,6 +115,8 @@
                 <label for="purpose">Breve motivo de la visita (opcional)</label>
                 <textarea id="purpose" name="purpose" maxlength="500" placeholder="Describa sus necesidades brevemente..."></textarea>
 
+                <div data-netlify-recaptcha="true"></div>
+
                 <button type="submit" class="submit-button">Enviar solicitud de cita</button>
             </form>
         </div>
@@ -136,18 +138,6 @@
                 modal.style.display = "none";
             });
         }
-
-        window.addEventListener("click", function (event) {
-            if (event.target === modal) {
-                modal.style.display = "none";
-            }
-        });
-
-        window.addEventListener("touchstart", function (event) {
-            if (event.target === modal) {
-                modal.style.display = "none";
-            }
-        });
 
         const phoneInput = document.getElementById("phone");
         if (phoneInput) {
