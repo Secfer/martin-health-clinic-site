@@ -29,8 +29,8 @@ nav {
     padding: 0 20px;
 }
 
-/* Clinic Name Brand Link */
-nav > a:first-child {
+/* Clinic Name Brand Link (Header Only) */
+header nav > a:first-child {
     font-size: 24px;
     font-weight: 700;
     color: white;
@@ -41,7 +41,7 @@ nav > a:first-child {
     transition: opacity 0.3s;
 }
 
-nav > a:first-child:hover {
+header nav > a:first-child:hover {
     opacity: 0.8;
 }
 
@@ -544,7 +544,7 @@ footer p {
         text-align: center;
     }
 
-    nav > a:first-child {
+    header nav > a:first-child {
         margin: 10px auto;
         border-bottom: none;
         padding-bottom: 0;

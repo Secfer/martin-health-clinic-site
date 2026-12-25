@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Martin Healthcare Clinic</title>
-    <link rel="stylesheet" href="style.css"> </head>
+    <link rel="stylesheet" href="style.css">
+</head>
 
 <body>
     <header>
@@ -12,16 +13,15 @@
             <a href="index.html">Martin Healthcare Clinic</a>
             
             <div class="nav-button-group">
-    <a href="index.html" class="nav-button active">Home</a>
-    <a href="services.html" class="nav-button">Services</a>
-    <a href="contact.html" class="nav-button">Contact & Booking</a>
-</div>
+                <a href="index.html" class="nav-button active">Home</a>
+                <a href="services.html" class="nav-button">Services</a>
+                <a href="contact.html" class="nav-button">Contact & Booking</a>
+            </div>
         </nav>
 
         <div class="language-bar">
-        <a href="es/index.html" class="language-switch">Español</a> 
+            <a href="es/index.html" class="language-switch">Español</a> 
         </div>
-
     </header>
 
     <section id="hero">
@@ -30,7 +30,6 @@
             <p>Specialized, compassionate wound care for chronic and complex wounds, provided in the comfort and convenience of the patient's home.</p>
             <button id="openModalBtn">Book Your Appointment Today</button>
         </div>
-        
     </section>
 
     <section id="about">
@@ -63,94 +62,78 @@
             <img src="images/hero-illustration.jpg" alt="compassionate in-home wound care services.">
         </div>    
         <nav class="footer-nav">
-    <a href="index.html" class="nav-button active">Home</a>
-    <a href="services.html" class="nav-button">Services</a>
-    <a href="contact.html" class="nav-button">Contact & Booking</a>
-</nav>
+            <a href="index.html" class="nav-button active">Home</a>
+            <a href="services.html" class="nav-button">Services</a>
+            <a href="contact.html" class="nav-button">Contact & Booking</a>
+        </nav>
         <p>&copy; 2026 Martin Healthcare Clinic. All rights reserved.</p>
     </footer>
 
     <div id="bookingModal" class="modal">
-
         <div class="modal-content">
             <span class="close-btn">&times;</span>
             <h2>Request Your In-Home Appointment</h2>
             <p>Please fill out the form below. We will call you to confirm your visit details.</p>
 
-            <form name="modal-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
-    <input type="hidden" name="form-name" value="modal-request">
-    <div style="position: absolute; left: -9999px;" aria-hidden="true">
-        <label>Don’t fill this out if you’re human: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
-    </div>
-    
-    <label for="name">Full Name <span class="required-star">*</span></label>
-    <input 
-        type="text" 
-        name="name" 
-        pattern="[A-Za-z\s]+" 
-        title="Please use only letters and spaces."
-        required>
+            <form name="modal-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="modal-request">
+                <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                    <label>Don’t fill this out if you’re human: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
+                </div>
+                
+                <label for="name">Full Name <span class="required-star">*</span></label>
+                <input 
+                    type="text" 
+                    id="name"
+                    name="name" 
+                    pattern="[A-Za-z\s]+" 
+                    title="Please use only letters and spaces."
+                    required>
 
-    <label for="phone">Phone Number <span class="required-star">*</span></label>
-    <input 
-        type="tel"
-        id="phone"
-        name="phone"
-        placeholder="7025550123"
-        pattern="[0-9]{10}"
-        maxlength="10"
-        required>
+                <label for="phone">Phone Number <span class="required-star">*</span></label>
+                <input 
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="7025550123"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required>
 
-    <label for="address">Full Address for Visit <span class="required-star">*</span></label>
-    <input type="text" name="address" required>
+                <label for="address">Full Address for Visit <span class="required-star">*</span></label>
+                <input type="text" id="address" name="address" required>
 
-    <label for="purpose">Brief Reason for Visit (Optional)</label>
-    <textarea name="purpose" maxlength="500" placeholder="Describe your needs briefly..."></textarea>
+                <label for="purpose">Brief Reason for Visit (Optional)</label>
+                <textarea id="purpose" name="purpose" maxlength="500" placeholder="Describe your needs briefly..."></textarea>
 
-    <div data-netlify-recaptcha="true"></div>
-
-    <button type="submit" class="submit-button">Submit Appointment Request</button>
-</form>
+                <button type="submit" class="submit-button">Submit Appointment Request</button>
+            </form>
         </div>
     </div>
 
     <script>
-        // Get the modal
-        var modal = document.getElementById("bookingModal");
+        const modal = document.getElementById("bookingModal");
+        const btn = document.getElementById("openModalBtn");
+        const span = document.querySelector(".close-btn");
 
-        // Get the button that opens the modal
-        var btn = document.getElementById("openModalBtn");
-
-        // Get the <span> element that closes the modal
-        var span = document.getElementsByClassName("close-btn")[0];
-        
-        // When the user clicks the button, open the modal
-        btn.onclick = function() {
-            modal.style.display = "block"
+        if (btn && modal) {
+            btn.addEventListener("click", function () {
+                modal.style.display = "block";
+            });
         }
 
-        // When the user clicks on <span> (x), close the modal
-        span.onclick = function() {
-            modal.style.display = "none";
+        if (span && modal) {
+            span.addEventListener("click", function () {
+                modal.style.display = "none";
+            });
         }
 
-        window.onclick = function(event) { if (event.target == modal) { modal.style.display = "none"; }
-    }
-
-        // This targets the phone input specifically
-  const phoneInput = document.getElementById('phone');
-  
-  if (phoneInput) {
-    phoneInput.addEventListener('input', function (e) {
-      // Hard-replaces any non-number character with nothing
-      e.target.value = e.target.value.replace(/\D/g, '');
-    });
-  }
-        
-        
+        const phoneInput = document.getElementById("phone");
+        if (phoneInput) {
+            phoneInput.addEventListener("input", function (e) {
+                e.target.value = e.target.value.replace(/\D/g, "");
+            });
+        }
     </script>
 </body>
-
-    
-
 </html>
