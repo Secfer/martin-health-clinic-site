@@ -75,7 +75,7 @@
             <h2>Request Your In-Home Appointment</h2>
             <p>Please fill out the form below. We will call you to confirm your visit details.</p>
 
-            <form name="modal-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <form name="modal-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
                 <input type="hidden" name="form-name" value="modal-request">
                 <div style="position: absolute; left: -9999px;" aria-hidden="true">
                     <label>Don’t fill this out if you’re human: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
@@ -105,6 +105,8 @@
 
                 <label for="purpose">Brief Reason for Visit (Optional)</label>
                 <textarea id="purpose" name="purpose" maxlength="500" placeholder="Describe your needs briefly..."></textarea>
+
+                <div data-netlify-recaptcha="true"></div>
 
                 <button type="submit" class="submit-button">Submit Appointment Request</button>
             </form>
